@@ -59,7 +59,7 @@ CodeSniffer can be used to report any problems in the source, including code sty
         * Add PHP Executable and point it to wherever your PHP installation is
         * Add a PEAR library from your PHP installation (e.g. /Applications/mampstack-5.4.23-0/php/lib/php) and select it as the active PEAR library. You could also use the built-in library, but it may not be up to date and could lead to wrong results (e.g. doesn't understand traits).
         * Set Standard Tab Width to 0
-        * Set Ignore Directories and Files to .git,vendor/*,local/cache/*
+        * Set Ignore Directories and Files to .git,*/config/*,*/local/cache/*,*/vendor/*
         * Close settings and let Eclipse build the project
         * If JavaScript Validator outputs errors, go to Project -> Properties -> Builders and uncheck JavaScript validation
         * Any problems with build can be seen on the Problems tab

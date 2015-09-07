@@ -74,10 +74,11 @@ Eclipse can function as a debugger for PHP's xdebug extension enabling easy debu
         xdebug.remote_host=localhost
         xdebug.remote_port=9000
         xdebug.remote_handler=dbgp
-        xdebug.remote_autostart=1
+        ;xdebug.remote_autostart=1
         ;xdebug.profiler_enable=1
         ;xdebug.profiler_output_dir=/tmp
         
+* It is recommended to leave xdebug.remote_autostart commented out as above (otherwise the debugger is always active and slows down page). In this case you need a browser extension to easily enable/disable debugging. Popular ones are "The easiest Xdebug" for Firefox and "Xdebug Helper" for Chrome. See http://xdebug.org/docs/remote for more information on how to activate the debugger.
 * Configure Eclipse for xdebug (Preferences -> PHP -> Debug, see e.g. http://wiki.eclipse.org/Debugging_using_XDebug#Installation)
 * Uncheck "Break at First Line". Otherwise you'll end up in the debugger any time you load a PHP page from the local server in the browser
 * Remember to restart Apache after changing PHP settings

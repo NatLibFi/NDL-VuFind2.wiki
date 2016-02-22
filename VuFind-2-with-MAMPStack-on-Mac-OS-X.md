@@ -120,7 +120,7 @@ Before starting with MAMPStack, retrieve the VuFind code with git to a directory
         
     We're not done yet. The PDO_OCI package doesn't recognize newer Oracle client versions, so replace config.m4 with [this version](<http://pastebin.com/20T49aHg>) before you continue. It contains changes described in the [VuFind wiki](https://vufind.org/wiki/installing_the_php_oci_driver_for_oracle) to allow configure to recognize newer Oracle client libraries. This will accomplish the task:
 
-        curl http://pastebin.com/raw.php?i=20T49aHg > config.m4
+        curl http://pastebin.com/raw/20T49aHg > config.m4
 
     You also need to modify pdo_oci.c and replace any *function_entry* with *zend_function_entry*. This can be done with the following command:
 

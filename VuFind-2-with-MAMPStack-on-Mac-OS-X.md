@@ -91,9 +91,9 @@ Before starting with MAMPStack, retrieve the VuFind code with git to a directory
 6. Enter the following commands to install oci8 support for PHP:
 
         cd /tmp
-        pecl download oci8
-        tar -xzf oci8-2.0.6.tgz
-        cd oci8-2.0.6
+        pecl download oci8-2.0.10
+        tar -xzf oci8-2.0.10.tgz
+        cd oci8-2.0.10
         phpize
         ./configure --with-oci8=instantclient,/usr/local/instantclient_11_2
         make

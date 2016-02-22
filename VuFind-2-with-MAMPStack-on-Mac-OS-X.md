@@ -1,5 +1,7 @@
 # VuFind 2 with MAMPStack on Mac OS X
 
+## Installing MAMPStack and VuFind 2
+
 Before starting with MAMPStack, retrieve the VuFind code with git to a directory of your choice. Don't put it in the MAMPStack directory as that would make upgrading MAMPStack more difficult. 
 
 1. Download MAMPStack with PHP 5.6 directly from Bitnami web site at <http://bitnami.org/stack/mampstack>. **Don't install MAMPStack from App Store** unless you're ready for a world of hurt. 
@@ -44,6 +46,14 @@ Before starting with MAMPStack, retrieve the VuFind code with git to a directory
 8. Modify the paths in httpd-vufind.conf to point to the VuFind installation directory.
 9. Restart Apache e.g. using manager-osx
 10. Copy .sample files to their proper names etc. in local/config/finna and local/config/vufind for the basic setup of VuFind and modify at least local/config/vufind/config.ini accordingly (see https://www.kiwi.fi/pages/viewpage.action?pageId=30114779 for internal instructions page)
+
+## Upgrading MAMPStack
+
+1. Stop any services from the previous MAMPStack version.
+2. Install the new MAMPStack alongside the old one.
+3. Do modifications from steps 2 to 5 in the installation instructions to the new version.
+4. Copy over files from old MAMPStack's php/etc/php.d/ and apache2/conf.d/ to the new one.
+5. Copy over directory mysql/data from the old one to the new one (overwrite the existing directory in the new version).
 
 ## Oracle Connection
 

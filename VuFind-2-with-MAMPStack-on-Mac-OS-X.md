@@ -103,7 +103,7 @@ Before starting with MAMPStack, retrieve the VuFind code with git to a directory
 
     Add the newly created extension to /Applications/mampstack/php/etc/php.d/oci8.ini:
     
-        extension=oci8.so
+        echo extension=oci8.so > /Applications/mampstack/php/etc/php.d/oci8.ini
     
 7. Install PDO_OCI:
 
@@ -135,6 +135,6 @@ Before starting with MAMPStack, retrieve the VuFind code with git to a directory
         
     Again add the newly created extension to /Applications/mampstack/php/etc/php.d/pdo_oci.ini:
     
-        extension=pdo_oci.so
+        echo extension=pdo_oci.so > /Applications/mampstack/php/etc/php.d/pdo_oci.ini
         
 8. Phew, it's done!

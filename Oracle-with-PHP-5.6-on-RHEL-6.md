@@ -17,7 +17,7 @@ A sample oci8 configure path:
         pecl download pdo_oci
         tar xvf PDO_OCI-1.0.tgz
         cd PDO_OCI-1.0
-        curl http://pastebin.com/raw.php?i=20T49aHg > config.m4
+        curl http://pastebin.com/raw/20T49aHg > config.m4
         sed -i -e 's/function_entry pdo_oci_functions/zend_function_entry pdo_oci_functions/' pdo_oci.c
         phpize
         ./configure --with-pdo-oci=instantclient,/usr,12.1

@@ -13,6 +13,7 @@ A sample oci8 configure path:
 
 ## PDO_OCI
 
+        ln -s /usr/include/oracle/12.1/client64 /usr/include/oracle/12.1/client
         cd /tmp
         pecl download pdo_oci
         tar xvf PDO_OCI-1.0.tgz

@@ -8,6 +8,9 @@ Follow instructions at http://vufind.org/wiki/installing_the_php_oci_driver_for_
 
 ## oci8
 
+For PHP 5.6: pecl install oci8-2.0.11
+For PHP 7: pecl install oci8
+
 A sample oci8 configure path:
 `instantclient,/usr/lib/oracle/12.1/client64/lib`
 

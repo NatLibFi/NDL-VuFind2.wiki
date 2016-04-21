@@ -16,15 +16,28 @@ A sample oci8 configure path:
 
 ## PDO_OCI
 
-        ln -s /usr/include/oracle/12.1/client64 /usr/include/oracle/12.1/client
-        ln -s /usr/lib/oracle/12.1/client64 /usr/lib/oracle/12.1/client
-        cd /tmp
-        pecl download pdo_oci
-        tar xvf PDO_OCI-1.0.tgz
-        cd PDO_OCI-1.0
-        curl http://pastebin.com/raw/20T49aHg > config.m4
-        sed -i -e 's/function_entry pdo_oci_functions/zend_function_entry pdo_oci_functions/' pdo_oci.c
-        phpize
-        ./configure --with-pdo-oci=instantclient,/usr,12.1
-        make
-        make install
+(Adapted from https://github.com/CakeDC/cakephp-oracle-driver/blob/master/docs/Php7PdoOciExtensionSetup.md)
+
+* Download the PHP sources, matching the current PHP version installed `php -v`
+
+```
+cd /root
+mkdir src
+cd src
+wget http://be.php.net/distributions/php-7.y.z.tar.gz
+tar xfvz php-7.y.z.tar.gz
+```
+
+* Compile and install the extension
+
+```
+cd php-7.y.z
+cd ext
+cd pdo_oci
+phpize
+./configure --with-pdo-oci=instantclient,/usr,12.1
+make
+make install
+echo extension=pdo_oci.so > /etc/php.d/pdo_oci.ini
+php -i |grep oci
+```

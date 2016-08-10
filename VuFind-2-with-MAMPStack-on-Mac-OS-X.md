@@ -136,5 +136,9 @@ Before starting with MAMPStack, retrieve the VuFind code with git to a directory
     Again add the newly created extension to /Applications/mampstack/php/etc/php.d/pdo_oci.ini:
     
         echo extension=pdo_oci.so > /Applications/mampstack/php/etc/php.d/pdo_oci.ini
+
+8. Modify /Applications/mampstack/bin/envvars and add the following line as the last line of the file (otherwise the connection will fail due to something or the other not finding the libraries):
+
+        export DYLD_FALLBACK_LIBRARY_PATH="$DYLD_FALLBACK_LIBRARY_PATH:/usr/local/instantclient_11_2/"
         
-8. Phew, it's done!
+9. Phew, it's done!

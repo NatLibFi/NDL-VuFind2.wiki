@@ -105,7 +105,7 @@ Before starting with MAMPStack, retrieve the VuFind code with git to a directory
     
         echo extension=oci8.so > /Applications/mampstack/php/etc/php.d/oci8.ini
     
-7. Install PDO_OCI:
+7. Install PDO_OCI (only required with VuFind before commit 173092d27a3410a07ffa90acce26c8cdc87b06db on 10 Aug 2016):
 
         mkdir /usr/local/instantclient_11_2/include
         mkdir /usr/local/instantclient_11_2/include/oracle

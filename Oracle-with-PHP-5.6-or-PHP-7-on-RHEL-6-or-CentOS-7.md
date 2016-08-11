@@ -14,7 +14,7 @@ Follow instructions at http://vufind.org/wiki/installing_the_php_oci_driver_for_
 A sample oci8 configure path:
 `instantclient,/usr/lib/oracle/12.1/client64/lib`
 
-## PDO_OCI
+## PDO_OCI (only required with VuFind before commit 173092d27a3410a07ffa90acce26c8cdc87b06db on 10 Aug 2016)
 
 (Adapted from https://github.com/CakeDC/cakephp-oracle-driver/blob/master/docs/Php7PdoOciExtensionSetup.md)
 

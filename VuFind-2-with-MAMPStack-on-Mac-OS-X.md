@@ -57,7 +57,7 @@ Before starting with MAMPStack, retrieve the VuFind code with git to a directory
 6. Start MySQL of the new MAMPStack version.
 7. Execute use_mampstack in the new version and run the following command to upgrade the MySQL database (edit the path accordingly and enter your MySQL root password when prompted):
 
-        mysql_upgrade -S /Applications/mampstack-5.6.18-0/mysql/tmp/mysql.sock -u root -p
+        mysql_upgrade -S /Applications/mampstack/mysql/tmp/mysql.sock -u root -p
 
 ## Oracle Connection
 

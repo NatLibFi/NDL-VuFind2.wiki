@@ -59,6 +59,8 @@ Before starting with MAMPStack, retrieve the VuFind code with git to a directory
 
         mysql_upgrade -S /Applications/mampstack/mysql/tmp/mysql.sock -u root -p
 
+8. Reinstall oci8 (see below) if you need it
+
 ## Oracle Connection
 
 (Adapted from <https://vufind.org/wiki/installing_the_php_oci_driver_for_oracle>, <https://gist.github.com/gido/5237100>, <http://antistatique.net/blog/2013/03/25/install-php-oracle-oci-extension-11-2-on-mac-os-x-10-8/>, <http://unabletoremember.blogspot.fi/2013/03/mampstack-5322-0-and-oci8-oracle-on-osx.html>)

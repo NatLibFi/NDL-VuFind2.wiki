@@ -8,6 +8,9 @@ This is the user's settings.json example. This is customized for using Visual St
     {
         "files.trimTrailingWhitespace": true,
 
+        // Enable usage data and errors to be sent to Microsoft.
+        "telemetry.enableTelemetry": false,
+
         // Controls if opened editors from Quick Open show as preview. Preview editors are reused until they are kept (e.g. via double click or editing).
         "workbench.editor.enablePreviewFromQuickOpen": false,
 

@@ -57,3 +57,7 @@ Sample settings for MAMPStack:
     xdebug.remote_handler=dbgp
     xdebug.show_exception_trace=0
     xdebug.remote_autostart=1
+
+## Hints
+
+Cmd/Ctrl+P = Quick Open. Enter @ at the beginning for a quick outline of current file.

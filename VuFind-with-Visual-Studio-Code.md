@@ -21,8 +21,10 @@ This is the user's settings.json example. This is customized for using Visual St
 
     // Place your settings in this file to overwrite default and user settings.
     {
-         // Optional. The name or path of the coding standard to use. Defaults to the one set in phpcs global config.
-         "phpcs.standard": "pear",
+        "editor.rulers": [85],
+
+        // Optional. The name or path of the coding standard to use. Defaults to the one set in phpcs global config.
+        "phpcs.standard": "pear",
 
         // Execute PHP CS Fixer on save
         "phpcsfixer.onsave": true,

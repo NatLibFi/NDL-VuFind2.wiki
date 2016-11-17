@@ -29,9 +29,6 @@ This is the user's settings.json example. This is customized for using Visual St
         // Optional. The name or path of the coding standard to use. Defaults to the one set in phpcs global config.
         "phpcs.standard": "pear",
 
-        // Execute PHP CS Fixer on save
-        "phpcsfixer.onsave": true,
-
         // List of fixers, @see: http://cs.sensiolabs.org/#usage
         "phpcsfixer.fixers":    "no_blank_lines_before_namespaces,function_call_space,trailing_spaces,unused_use,lowercase_keywords,encoding,parenthesis,php_closing_tag,visibility,duplicate_semicolon,extra_empty_lines,no_blank_lines_after_class_opening,no_empty_lines_after_phpdocs,operators_spaces, spaces_before_semicolon,ternary_spaces,concat_with_spaces,short_array_syntax,phpdoc_no_access,remove_leading_slash_use,eof_ending"
     }

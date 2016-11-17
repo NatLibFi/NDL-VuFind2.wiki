@@ -60,4 +60,6 @@ Sample settings for MAMPStack:
 
 ## Hints
 
-Cmd/Ctrl+P = Quick Open. Enter @ at the beginning for a quick outline of current file.
+Cmd/Ctrl+P = Quick Open. Enter @ at the beginning for a quick outline of current file or : for "go to line".
+
+All keyboard shortcuts: https://code.visualstudio.com/docs/customization/keybindings

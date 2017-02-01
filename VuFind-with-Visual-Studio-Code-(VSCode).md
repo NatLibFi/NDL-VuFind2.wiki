@@ -15,9 +15,9 @@ This is the user's settings.json example. This is customized for using Visual St
         "workbench.editor.enablePreviewFromQuickOpen": false,
 
         // Points to the php-cs-fixer exectuable.
-        "phpcsfixer.executablePath": "/Applications/mampstack-7.0.12-0/php/bin/php-cs-fixer",
+        "php-cs-fixer.executablePath": "/Applications/mampstack-7.0.12-0/php/bin/php-cs-fixer",
 
-        "php.executablePath": "/Applications/mampstack-7.0.12-0/php/bin/php"       
+        "php.validate.executablePath": "/Applications/mampstack-7.0.12-0/php/bin/php"       
     }`
 
 ## Workspace Settings
@@ -30,12 +30,12 @@ This is the user's settings.json example. This is customized for using Visual St
         "phpcs.standard": "pear",
 
         // List of fixers, @see: http://cs.sensiolabs.org/#usage
-        "phpcsfixer.fixers":    "no_blank_lines_before_namespaces,function_call_space,trailing_spaces,unused_use,lowercase_keywords,encoding,parenthesis,php_closing_tag,visibility,duplicate_semicolon,extra_empty_lines,no_blank_lines_after_class_opening,no_empty_lines_after_phpdocs,operators_spaces, spaces_before_semicolon,ternary_spaces,concat_with_spaces,short_array_syntax,phpdoc_no_access,remove_leading_slash_use,eof_ending"
+        "php-cs-fixer.rules":    "no_blank_lines_before_namespaces,function_call_space,trailing_spaces,unused_use,lowercase_keywords,encoding,parenthesis,php_closing_tag,visibility,duplicate_semicolon,extra_empty_lines,no_blank_lines_after_class_opening,no_empty_lines_after_phpdocs,operators_spaces, spaces_before_semicolon,ternary_spaces,concat_with_spaces,short_array_syntax,phpdoc_no_access,remove_leading_slash_use,eof_ending"
     }
 
 ## Useful Extensions
 
-* PHP CS Fixer
+* PHP CS Fixer (junstyle)
 * PHP Extension Pack
 * PHP Intellisense - Crane (at least as long as PHP IntelliSense in the extension package doesn't support autocomplete)
 * phpcs

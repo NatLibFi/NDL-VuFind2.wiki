@@ -17,6 +17,9 @@ This is the user's settings.json example. This is customized for using Visual St
         // Points to the php-cs-fixer exectuable.
         "php-cs-fixer.executablePath": "/Applications/mampstack-7.0.12-0/php/bin/php-cs-fixer",
 
+        // Required by the PHP language server if the default PHP installation is too old
+        "php.executablePath": "/Applications/mampstack-7.0.12-0/php/bin/php"
+
         "php.validate.executablePath": "/Applications/mampstack-7.0.12-0/php/bin/php"       
     }`
 

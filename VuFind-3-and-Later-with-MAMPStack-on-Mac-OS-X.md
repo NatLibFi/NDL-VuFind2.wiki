@@ -1,6 +1,6 @@
-# VuFind 3 and later with MAMPStack on Mac OS X
+# VuFind 3 and Later with MAMPStack on Mac OS X
 
-## Installing MAMPStack and VuFind 2
+## Installing MAMPStack and VuFind 3 or Later
 
 Before starting with MAMPStack, retrieve the VuFind code with git to a directory of your choice. Don't put it in the MAMPStack directory as that would make upgrading MAMPStack more difficult. 
 

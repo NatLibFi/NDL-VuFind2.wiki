@@ -4,7 +4,7 @@
 
 Before starting with MAMPStack, retrieve the VuFind code with git to a directory of your choice. Don't put it in the MAMPStack directory as that would make upgrading MAMPStack more difficult. 
 
-1. Download MAMPStack with PHP 5.6 directly from Bitnami web site at <http://bitnami.org/stack/mampstack>. **Don't install MAMPStack from App Store** unless you're ready for a world of hurt. 
+1. Download MAMPStack with PHP 7.x directly from Bitnami web site at <http://bitnami.org/stack/mampstack>. **Don't install MAMPStack from App Store** unless you're ready for a world of hurt. 
     
     Use default settings (you may unselect other components but keep PHPMyAdmin unless you want to always use mysql command line tool). Note that MAMPStack is installed in Applications and there is manager-osx application for controlling the services. By default Apache will listen in http://localhost:8080/. 
     
@@ -37,15 +37,43 @@ Before starting with MAMPStack, retrieve the VuFind code with git to a directory
         [XDebug]
         zend_extension="/Applications/mampstack-5.6.15-0/php/lib/php/extensions/xdebug.so"
         xdebug.remote_enable=true
+        xdebug.remote_autostart=true
         xdebug.remote_host=localhost
         xdebug.remote_port=9000
         xdebug.remote_handler=dbgp
-        xdebug.show_exception_trace=0    
+        xdebug.show_exception_trace=0
     
-7. Copy local/httpd-vufind.conf.sample from VuFind directory to /Applications/mampstack-*/apache2/conf.d/httpd-vufind.conf
+7. Copy local/httpd-vufind.conf.sample from VuFind directory to /Applications/mampstack/apache2/conf.d/httpd-vufind.conf
 8. Modify the paths in httpd-vufind.conf to point to the VuFind installation directory.
 9. Restart Apache e.g. using manager-osx
 10. Copy .sample files to their proper names etc. in local/config/finna and local/config/vufind for the basic setup of VuFind and modify at least local/config/vufind/config.ini accordingly (see https://www.kiwi.fi/pages/viewpage.action?pageId=30114779 for internal instructions page)
+11. Fix the MAMPStack installation with the following commands (see https://miscandrandom.wordpress.com/2017/02/04/installing-xdebug-or-other-extensions-in-mampstack-7-0-or-7-1/ for more information) in terminal:
+
+        /Applications/mampstack/use_mampstack
+        pecl config-set bin_dir    $BITNAMI_ROOT/php/bin
+        pecl config-set doc_dir    $BITNAMI_ROOT/php/lib/php/docs
+        pecl config-set ext_dir    $BITNAMI_ROOT/php/lib/php/extensions
+        pecl config-set php_dir    $BITNAMI_ROOT/php/lib/php
+        pecl config-set cfg_dir    $BITNAMI_ROOT/php/lib/php/cfg
+        pecl config-set data_dir   $BITNAMI_ROOT/php/lib/php/data
+        pecl config-set php_bin    $BITNAMI_ROOT/php/bin/php
+        pecl config-set test_dir   $BITNAMI_ROOT/php/lib/php/tests
+        pecl config-set www_dir    $BITNAMI_ROOT/php/lib/php/www
+
+        pear config-set bin_dir    $BITNAMI_ROOT/php/bin
+        pear config-set doc_dir    $BITNAMI_ROOT/php/lib/php/docs
+        pear config-set ext_dir    $BITNAMI_ROOT/php/lib/php/extensions
+        pear config-set php_dir    $BITNAMI_ROOT/php/lib/php
+        pear config-set cfg_dir    $BITNAMI_ROOT/php/lib/php/cfg
+        pear config-set data_dir   $BITNAMI_ROOT/php/lib/php/data
+        pear config-set php_bin    $BITNAMI_ROOT/php/bin/php
+        pear config-set test_dir   $BITNAMI_ROOT/php/lib/php/tests
+        pear config-set www_dir    $BITNAMI_ROOT/php/lib/php/www
+
+        cd $BITNAMI_ROOT/common/lib
+        chmod u+w *.dylib
+        for i in *.dylib; do install_name_tool -change /bitnami/mampstackSecondDev-osx-x64/output/common/lib/$i $BITNAMI_ROOT/common/lib/$i $BITNAMI_ROOT/php/bin/php.bin; done
+        for f in *.dylib; do for i in *.dylib; do install_name_tool -change /bitnami/mampstackSecondDev-osx-x64/output/common/lib/$i $BITNAMI_ROOT/common/lib/$i $f; done; done
 
 ## Upgrading MAMPStack
 

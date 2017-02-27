@@ -1,4 +1,4 @@
-# VuFind 2 with MAMPStack on Mac OS X
+# VuFind 3 and later with MAMPStack on Mac OS X
 
 ## Installing MAMPStack and VuFind 2
 

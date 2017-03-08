@@ -23,7 +23,7 @@ This is the user's settings.json example. This is customized for using Visual St
         "php.validate.executablePath": "/Applications/mampstack-7.0.12-0/php/bin/php",
 
         // Change the settings below according to your preferences
-        "window.showFullPath": true,
+        "window.title": "${activeEditorMedium}${separator}${rootName}",
         "window.zoomLevel": 0,
         "workbench.colorTheme": "Default Light+",
         "editor.minimap.enabled": true

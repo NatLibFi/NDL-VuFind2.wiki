@@ -38,7 +38,7 @@ Before starting with MAMPStack, retrieve the VuFind code with git to a directory
         zend_extension="/Applications/mampstack-5.6.15-0/php/lib/php/extensions/xdebug.so"
         xdebug.remote_enable=true
         xdebug.remote_autostart=true
-        xdebug.remote_host=localhost
+        xdebug.remote_host=127.0.0.1
         xdebug.remote_port=9000
         xdebug.remote_handler=dbgp
         xdebug.show_exception_trace=0

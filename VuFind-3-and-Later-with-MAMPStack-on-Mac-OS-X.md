@@ -75,11 +75,15 @@ Before starting with MAMPStack, retrieve the VuFind code with git to a directory
         for i in *.dylib; do install_name_tool -change /bitnami/mampstackSecondDev-osx-x64/output/common/lib/$i $BITNAMI_ROOT/common/lib/$i $BITNAMI_ROOT/php/bin/php.bin; done
         for f in *.dylib; do for i in *.dylib; do install_name_tool -change /bitnami/mampstackSecondDev-osx-x64/output/common/lib/$i $BITNAMI_ROOT/common/lib/$i $f; done; done
 
+12. Install the xdebug extension:
+
+        pecl install xdebug
+
 ## Upgrading MAMPStack
 
 1. Stop any services from the previous MAMPStack version.
 2. Install the new MAMPStack alongside the old one.
-3. Do modifications from steps 2 to 5 and 11 in the installation instructions to the new version.
+3. Do modifications from steps 2-5, 11 and 12 in the installation instructions to the new version.
 4. Copy over files from old MAMPStack's php/etc/php.d/ and apache2/conf.d/ to the new one.
 5. Fix any paths in the copied files (e.g. path to xdebug.so).
 6. Copy over directory mysql/data from the old one to the new one (overwrite the existing directory in the new version).

@@ -141,40 +141,8 @@ Before starting with MAMPStack, retrieve the VuFind code with git to a directory
     
         echo extension=oci8.so > /Applications/mampstack/php/etc/php.d/oci8.ini
     
-7. Install PDO_OCI (only required with VuFind before commit 173092d27a3410a07ffa90acce26c8cdc87b06db on 10 Aug 2016):
-
-        mkdir /usr/local/instantclient_11_2/include
-        mkdir /usr/local/instantclient_11_2/include/oracle
-        mkdir /usr/local/instantclient_11_2/include/oracle/11.1
-        mkdir /usr/local/instantclient_11_2/include/oracle/11.1/client
-        ln -s /usr/local/instantclient_11_2/sdk/include/*.h /usr/local/instantclient_11_2/include/oracle/11.1/client/
-
-        cd /tmp
-        pecl download pdo_oci
-        tar xvf PDO_OCI-1.0.tgz
-        cd PDO_OCI-1.0
-        
-    We're not done yet. The PDO_OCI package doesn't recognize newer Oracle client versions, so replace config.m4 with [this version](<http://pastebin.com/20T49aHg>) before you continue. It contains changes described in the [VuFind wiki](https://vufind.org/wiki/installing_the_php_oci_driver_for_oracle) to allow configure to recognize newer Oracle client libraries. This will accomplish the task:
-
-        curl http://pastebin.com/raw/20T49aHg > config.m4
-
-    You also need to modify pdo_oci.c and replace any *function_entry* with *zend_function_entry*. This can be done with the following command:
-
-        sed -i -e 's/function_entry pdo_oci_functions/zend_function_entry pdo_oci_functions/' pdo_oci.c
-
-    Then execute these commands:
-    
-        phpize
-        ./configure --with-pdo-oci=instantclient,/usr/local/instantclient_11_2,11.1
-        make
-        make install
-        
-    Again add the newly created extension to /Applications/mampstack/php/etc/php.d/pdo_oci.ini:
-    
-        echo extension=pdo_oci.so > /Applications/mampstack/php/etc/php.d/pdo_oci.ini
-
-8. Modify /Applications/mampstack/apache2/bin/envvars and add the following line as the last line of the file (otherwise the connection will fail due to something or the other not finding the libraries):
+7. Modify /Applications/mampstack/apache2/bin/envvars and add the following line as the last line of the file (otherwise the connection will fail due to something or the other not finding the libraries):
 
         export DYLD_FALLBACK_LIBRARY_PATH="$DYLD_FALLBACK_LIBRARY_PATH:/usr/local/instantclient_11_2/"
         
-9. Phew, it's done!
+8. Phew, it's done!

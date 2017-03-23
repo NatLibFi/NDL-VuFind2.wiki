@@ -27,6 +27,7 @@ Before starting with MAMPStack, retrieve the VuFind code with git to a directory
         display_errors = On
         sendmail_path = "env -i /usr/sbin/sendmail -t -i"    
         date.timezone = "Europe/Helsinki"
+        error_log = /Users/[your id]/Library/Logs/php_errors.log
         
         [main function]
         sendmail_path = "env -i /usr/sbin/sendmail -t -i"

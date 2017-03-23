@@ -79,7 +79,7 @@ Before starting with MAMPStack, retrieve the VuFind code with git to a directory
 
 1. Stop any services from the previous MAMPStack version.
 2. Install the new MAMPStack alongside the old one.
-3. Do modifications from steps 2 to 5 in the installation instructions to the new version.
+3. Do modifications from steps 2 to 5 and 11 in the installation instructions to the new version.
 4. Copy over files from old MAMPStack's php/etc/php.d/ and apache2/conf.d/ to the new one.
 5. Copy over directory mysql/data from the old one to the new one (overwrite the existing directory in the new version).
 6. Start MySQL of the new MAMPStack version.

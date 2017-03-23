@@ -44,6 +44,10 @@ Before starting with MAMPStack, retrieve the VuFind code with git to a directory
         xdebug.remote_handler=dbgp
         xdebug.show_exception_trace=0
     
+    Note that for PHP 7.1 you may need to use the following error_reporting setting until we get rid of mcrypt:
+  
+        error_reporting = E_ALL & ~E_DEPRECATED
+
 7. Copy local/httpd-vufind.conf.sample from VuFind directory to /Applications/mampstack/apache2/conf.d/httpd-vufind.conf
 8. Modify the paths in httpd-vufind.conf to point to the VuFind installation directory.
 9. Restart Apache e.g. using manager-osx

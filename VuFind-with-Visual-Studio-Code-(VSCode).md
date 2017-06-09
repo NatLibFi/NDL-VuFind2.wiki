@@ -26,7 +26,9 @@ This is the user's settings.json example. This is customized for using Visual St
         "window.title": "${activeEditorMedium}${separator}${rootName}",
         "window.zoomLevel": 0,
         "workbench.colorTheme": "Default Light+",
-        "editor.minimap.enabled": true
+        "editor.minimap.enabled": true,
+        // If you don't want the icons in explorer and editor titles:
+        "workbench.iconTheme": "",
        
     }`
 

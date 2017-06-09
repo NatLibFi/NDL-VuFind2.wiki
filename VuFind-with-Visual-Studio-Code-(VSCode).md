@@ -28,8 +28,7 @@ This is the user's settings.json example. This is customized for using Visual St
         "workbench.colorTheme": "Default Light+",
         "editor.minimap.enabled": true,
         // If you don't want the icons in explorer and editor titles:
-        "workbench.iconTheme": "",
-       
+        "workbench.iconTheme": ""
     }`
 
 ## Workspace Settings

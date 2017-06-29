@@ -84,6 +84,19 @@ Before starting with MAMPStack, retrieve the VuFind code with git to a directory
 
         pecl install xdebug
 
+    If you get an error like 'Cannot find autoconf. - - ERROR: `phpize' failed' see e.g. http://stackoverflow.com/questions/9322742/php-autoconf-errors-on-mac-os-x-10-7-3-when-trying-to-install-pecl-extensions/9527180
+
+    or just install autoconf from source:
+
+        curl -OL http://ftpmirror.gnu.org/autoconf/autoconf-latest.tar.gz
+        tar xzf autoconf-latest.tar.gz
+        cd autoconf-*
+        ./configure --prefix=/usr/local
+        make
+        sudo make install
+
+    Now rerun 'pecl install xdebug'. 
+
 ## Upgrading MAMPStack
 
 1. Stop any services from the previous MAMPStack version.
@@ -93,6 +106,11 @@ Before starting with MAMPStack, retrieve the VuFind code with git to a directory
 5. Fix any paths in the copied files (e.g. path to xdebug.so).
 6. Copy over directory mysql/data from the old one to the new one (overwrite the existing directory in the new version).
 7. Start MySQL of the new MAMPStack version.
+
+    If MySQL doesn't start, you may need to remove old InnoDB log files (make sure that MySQL was properly shut down in the older version -- otherwise some data may be lost):
+
+        rm /Applications/mampstack/mysql/data/ib_logfile* 
+
 8. Execute use_mampstack in the new version and run the following command to upgrade the MySQL database (edit the path accordingly and enter your MySQL root password when prompted):
 
         mysql_upgrade -S /Applications/mampstack/mysql/tmp/mysql.sock -u root -p

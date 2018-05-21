@@ -42,6 +42,7 @@ This is the user's settings.json example. This is customized for using Visual St
 
         // List of fixers, @see: http://cs.sensiolabs.org/#usage
         "php-cs-fixer.rules":    "no_blank_lines_before_namespaces,function_call_space,trailing_spaces,unused_use,lowercase_keywords,encoding,parenthesis,php_closing_tag,visibility,duplicate_semicolon,extra_empty_lines,no_blank_lines_after_class_opening,no_empty_lines_after_phpdocs,operators_spaces, spaces_before_semicolon,ternary_spaces,concat_with_spaces,short_array_syntax,phpdoc_no_access,remove_leading_slash_use,eof_ending",
+
         // If you have PHP Intellisense installed, disable built-in basic suggestions:
         "php.suggest.basic": false
     }

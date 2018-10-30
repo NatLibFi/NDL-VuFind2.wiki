@@ -1,4 +1,4 @@
-# VuFind 3 and Later with MAMPStack on Mac OS X
+# VuFind 3 and Later with Bitnami MAMPStack on Mac OS X
 
 ## Installing MAMPStack and VuFind 3 or Later
 
@@ -77,8 +77,8 @@ Before starting with MAMPStack, retrieve the VuFind code with git to a directory
 
         cd $BITNAMI_ROOT/common/lib
         chmod u+w *.dylib
-        for i in *.dylib; do install_name_tool -change /bitnami/mampstackSecondDev-osx-x64/output/common/lib/$i $BITNAMI_ROOT/common/lib/$i $BITNAMI_ROOT/php/bin/php.bin; done
-        for f in *.dylib; do for i in *.dylib; do install_name_tool -change /bitnami/mampstackSecondDev-osx-x64/output/common/lib/$i $BITNAMI_ROOT/common/lib/$i $f; done; done
+        for i in *.dylib; do install_name_tool -change /bitnami/mamp72stack-osx-x64/output/common/lib/$i $BITNAMI_ROOT/common/lib/$i $BITNAMI_ROOT/php/bin/php.bin; done
+        for f in *.dylib; do for i in *.dylib; do install_name_tool -change /bitnami/mamp72stack-osx-x64/output/common/lib/$i $BITNAMI_ROOT/common/lib/$i $f; done; done
 
 12. Install the xdebug extension:
 

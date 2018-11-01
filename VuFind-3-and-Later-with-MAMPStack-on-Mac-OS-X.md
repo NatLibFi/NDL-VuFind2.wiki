@@ -146,17 +146,14 @@ Before starting with MAMPStack, retrieve the VuFind code with git to a directory
         ./fix_oralib.sh
 
 5. Run MAMPStack's use_mampstack script
-6. Enter the following commands to install oci8 support for PHP:
+6. Enter the following command to install oci8 support for PHP:
 
-        cd /tmp
-        pecl download oci8
-        tar -xzf oci8*.tgz
-        cd oci8-2.x.y
-        phpize
-        ./configure --with-oci8=instantclient,/usr/local/instantclient_11_2
-        make
-        make install
-        
+        pecl install oci8
+
+    When prompted for the path to ORACLE_HOME, enter:
+  
+        instantclient,/usr/local/instantclient_11_2        
+
     If the above commands fail with a perl error, upgrade to a new MAMPStack version and try again.
 
     Add the newly created extension to /Applications/mampstack/php/etc/php.d/oci8.ini:

@@ -128,23 +128,17 @@ Before starting with MAMPStack, retrieve the VuFind code with git to a directory
     If the installation fails complaining that the software is currently not available from the software update server, here is a direct link for the download: <https://developer.apple.com/downloads/index.action?name=for%20Xcode%20->
         
 2. Download MAC OS X x64 versions of Oracle InstantClient packages **basic** and **sdk** from <http://www.oracle.com/technetwork/database/features/instant-client/index.html> (click "See Instant Client downloads" and navigate from there on). 
-3. Extract the packages to /usr/local. instantclient_11_2 directory will be created (adjust as necessary for newer versions).
+3. Extract the packages to /usr/local. instantclient_12_2 directory will be created (adjust as necessary for different versions):
+   
+        cd /usr/local
+        sudo unzip ~/Downloads/instantclient-basic-macos.x64-12.2.0.1.0-2.zip
+        sudo unzip ~/Downloads/instantclient-sdk-macos.x64-12.2.0.1.0-2.zip
+
 4. Create symlinks so that the system can see the libraries and headers:
        
-        ln -s /usr/local/instantclient_11_2/sdk/include/*.h /usr/local/include/
-        ln -s /usr/local/instantclient_11_2/*.dylib /usr/local/lib/
-        ln -s /usr/local/instantclient_11_2/*.dylib.11.1 /usr/local/lib/
-        ln -s /usr/local/lib/libclntsh.dylib.11.1 /usr/local/lib/libclntsh.dylib
-        ln -s /usr/local/instantclient_11_2/libclntsh.dylib.11.1 /usr/local/instantclient_11_2/libclntsh.dylib
-        ln -s /usr/local/instantclient_11_2/libclntsh.dylib /usr/local/instantclient_11_2/libclntsh.so
+        sudo ln -s /usr/local/instantclient_12_2/sdk/include/*.h /usr/local/include/
+        sudo ln -s /usr/local/instantclient_12_2/*.dylib /usr/local/lib/
               
-5. Fix the Oracle libraries' paths using script from https://gist.githubusercontent.com/kubo/8b3627c57091872a09b6/raw/32c601639afdf45d3ab0dc01249e38d4ac081b61/fix_oralib.sh:
-
-        cd /usr/local/instantclient_11_2
-        wget https://gist.githubusercontent.com/kubo/8b3627c57091872a09b6/raw/32c601639afdf45d3ab0dc01249e38d4ac081b61/fix_oralib.sh
-        chmod +x fix_oralib.sh
-        ./fix_oralib.sh
-
 5. Run MAMPStack's use_mampstack script
 6. Enter the following command to install oci8 support for PHP:
 
@@ -152,7 +146,7 @@ Before starting with MAMPStack, retrieve the VuFind code with git to a directory
 
     When prompted for the path to ORACLE_HOME, enter:
   
-        instantclient,/usr/local/instantclient_11_2        
+        instantclient,/usr/local/instantclient_12_2        
 
     If the above commands fail with a perl error, upgrade to a new MAMPStack version and try again.
 
@@ -160,8 +154,8 @@ Before starting with MAMPStack, retrieve the VuFind code with git to a directory
     
         echo extension=oci8.so > /Applications/mampstack/php/etc/php.d/oci8.ini
     
-7. Modify /Applications/mampstack/apache2/bin/envvars and add the following line as the last line of the file (otherwise the connection will fail due to something or the other not finding the libraries):
+7. Modify /Applications/mampstack/apache2/bin/envvars and add the following line as the last line of the file (otherwise the connection might fail due to something or the other not finding the libraries):
 
-        export DYLD_FALLBACK_LIBRARY_PATH="$DYLD_FALLBACK_LIBRARY_PATH:/usr/local/instantclient_11_2/"
+        export DYLD_FALLBACK_LIBRARY_PATH="$DYLD_FALLBACK_LIBRARY_PATH:/usr/local/instantclient_12_2/"
         
 8. Phew, it's done!

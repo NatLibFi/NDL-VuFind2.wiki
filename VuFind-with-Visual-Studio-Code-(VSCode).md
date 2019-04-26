@@ -56,7 +56,7 @@ This is the user's settings.json example. This is customized for using Visual St
 
 ## Debugging
 
-Note that debugging with VSC works slightly differently than with e.g. Eclipse. While Eclipse will listen for incoming debugger connection from PHP at all times, in VSC debugging is started from the debugger. Go to debugger, click the small gear and icon and choose PHP so that a new launch configuration for listening for XDebug connection is created. Then start listening with the play button. This means that on PHP side XDebug can be enabled unconditionally. Further instructions on how to set up the PHP side are available at https://marketplace.visualstudio.com/items?itemName=felixfbecker.php-debug.
+Note that debugging with VSCode works slightly differently than with e.g. Eclipse. While Eclipse will listen for incoming debugger connection from PHP at all times, in VSCode debugging is started from the debugger. Go to debugger, click the small gear and icon and choose PHP so that a new launch configuration for listening for XDebug connection is created. Then start listening with the play button. This means that on PHP side XDebug can be enabled unconditionally. Further instructions on how to set up the PHP side are available at https://marketplace.visualstudio.com/items?itemName=felixfbecker.php-debug.
 
 Sample settings for MAMPStack:
 

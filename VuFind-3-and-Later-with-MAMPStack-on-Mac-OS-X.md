@@ -52,35 +52,12 @@ Before starting with MAMPStack, retrieve the VuFind code with git to a directory
 8. Modify the paths in httpd-vufind.conf to point to the VuFind installation directory.
 9. Restart Apache e.g. using manager-osx
 10. Copy .sample files to their proper names etc. in local/config/finna and local/config/vufind for the basic setup of VuFind and modify at least local/config/vufind/config.ini accordingly (see https://www.kiwi.fi/pages/viewpage.action?pageId=30114779 for internal instructions page)
-11. Fix the MAMPStack installation with the following commands (see https://miscandrandom.wordpress.com/2017/02/04/installing-xdebug-or-other-extensions-in-mampstack-7-0-or-7-1/ for more information) in terminal:
+11. Fix the pear temp paths the following commands in terminal:
 
         /Applications/mampstack/use_mampstack
-        pecl config-set bin_dir    $BITNAMI_ROOT/php/bin
-        pecl config-set doc_dir    $BITNAMI_ROOT/php/lib/php/docs
-        pecl config-set ext_dir    $BITNAMI_ROOT/php/lib/php/extensions
-        pecl config-set php_dir    $BITNAMI_ROOT/php/lib/php
-        pecl config-set cfg_dir    $BITNAMI_ROOT/php/lib/php/cfg
-        pecl config-set data_dir   $BITNAMI_ROOT/php/lib/php/data
-        pecl config-set php_bin    $BITNAMI_ROOT/php/bin/php
-        pecl config-set test_dir   $BITNAMI_ROOT/php/lib/php/tests
-        pecl config-set www_dir    $BITNAMI_ROOT/php/lib/php/www
-
-        pear config-set bin_dir    $BITNAMI_ROOT/php/bin
-        pear config-set doc_dir    $BITNAMI_ROOT/php/lib/php/docs
-        pear config-set ext_dir    $BITNAMI_ROOT/php/lib/php/extensions
-        pear config-set php_dir    $BITNAMI_ROOT/php/lib/php
-        pear config-set cfg_dir    $BITNAMI_ROOT/php/lib/php/cfg
-        pear config-set data_dir   $BITNAMI_ROOT/php/lib/php/data
-        pear config-set php_bin    $BITNAMI_ROOT/php/bin/php
-        pear config-set test_dir   $BITNAMI_ROOT/php/lib/php/tests
-        pear config-set www_dir    $BITNAMI_ROOT/php/lib/php/www
-
-        cd $BITNAMI_ROOT/common/lib
-        chmod u+w *.dylib
-        for i in *.dylib; do install_name_tool -change /bitnami/mamp72stack-osx-x64/output/common/lib/$i $BITNAMI_ROOT/common/lib/$i $BITNAMI_ROOT/php/bin/php.bin; done
-        for f in *.dylib; do for i in *.dylib; do install_name_tool -change /bitnami/mamp72stack-osx-x64/output/common/lib/$i $BITNAMI_ROOT/common/lib/$i $f; done; done
-        for i in *.dylib; do install_name_tool -change /bitnami/mamp72stack-osx-x64/output/common/lib/$i $BITNAMI_ROOT/common/lib/$i $BITNAMI_ROOT/common/bin/envsubst; done
-        for i in *.dylib; do install_name_tool -change /bitnami/mamp72stack-osx-x64/output/common/lib/$i $BITNAMI_ROOT/common/lib/$i $BITNAMI_ROOT/common/bin/ngettext; done
+        pear config-set cache_dir /tmp/pear/cache
+        pear config-set download_dir /tmp/pear/download
+        pear config-set temp_dir /tmp/pear/temp
 
 12. Install the xdebug extension:
 
@@ -103,21 +80,22 @@ Before starting with MAMPStack, retrieve the VuFind code with git to a directory
 
 1. Stop any services from the previous MAMPStack version.
 2. Install the new MAMPStack alongside the old one.
-3. Do modifications from steps 2-5, 11 and 12 in the installation instructions to the new version.
-4. Copy over files from old MAMPStack's php/etc/php.d/ and apache2/conf.d/ to the new one.
-5. Fix any paths in the copied files (e.g. path to xdebug.so).
-6. Copy over directory mysql/data from the old one to the new one (overwrite the existing directory in the new version).
-7. Start MySQL of the new MAMPStack version.
+3. Remove old ~/.pearrc
+4. Do modifications from steps 2-5, 11 and 12 in the installation instructions to the new version.
+5. Copy over files from old MAMPStack's php/etc/php.d/ and apache2/conf.d/ to the new one.
+6. Fix any paths in the copied files (e.g. path to xdebug.so).
+7. Copy over directory mysql/data from the old one to the new one (overwrite the existing directory in the new version).
+8. Start MySQL of the new MAMPStack version.
 
     If MySQL doesn't start, you may need to remove old InnoDB log files (make sure that MySQL was properly shut down in the older version -- otherwise some data may be lost):
 
         rm /Applications/mampstack/mysql/data/ib_logfile* 
 
-8. Execute use_mampstack in the new version and run the following command to upgrade the MySQL database (edit the path accordingly and enter your MySQL root password when prompted):
+9. Execute use_mampstack in the new version and run the following command to upgrade the MySQL database (edit the path accordingly and enter your MySQL root password when prompted):
 
         mysql_upgrade -S /Applications/mampstack/mysql/tmp/mysql.sock -u root -p
 
-8. Reinstall oci8 (see below) if you need it
+10. Reinstall oci8 (see below) if you need it
 
 ## Oracle Connection
 

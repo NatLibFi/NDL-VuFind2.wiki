@@ -65,6 +65,10 @@ Before starting with MAMPStack, retrieve the VuFind code with git to a directory
         for i in *.dylib; do install_name_tool -change /bitnami/mamp72stack-osx-x64/output/common/lib/$i $BITNAMI_ROOT/common/lib/$i $BITNAMI_ROOT/common/bin/ngettext; done
         for i in *.dylib; do install_name_tool -change /bitnami/mamp72stack-osx-x64/output/common/lib/$i $BITNAMI_ROOT/common/lib/$i $BITNAMI_ROOT/git/bin/.origin/git; done
 
+        for i in *.dylib; do install_name_tool -change $i $BITNAMI_ROOT/common/lib/$i $BITNAMI_ROOT/php/lib/php/extensions/intl.so; done
+        for i in *.dylib; do install_name_tool -change $i $BITNAMI_ROOT/common/lib/$i $BITNAMI_ROOT/php/lib/php/extensions/mongodb.so; done
+        for f in libicu*.dylib; do for i in libicu*.dylib; do install_name_tool -change $i $BITNAMI_ROOT/common/lib/$i $f; done; done
+
         /Applications/mampstack/use_mampstack
         pear config-set cache_dir /tmp/pear/cache
         pear config-set download_dir /tmp/pear/download

@@ -91,9 +91,11 @@ Before starting with MAMPStack, retrieve the VuFind code with git to a directory
 
     Now rerun 'pecl install xdebug'. 
 
-## Composer Troubles?
+## Composer Trouble?
 
 If you encounter trouble with running e.g. `composer update`, make sure to rerun the commands from step 11. E.g. a module updated using pecl may get bad paths.
+
+This typically manifests as composer complaining about a missing extension like "the requested PHP extension mongodb is missing from your system." all the while you can clearly see with `php -i` that the extension is present.
 
 ## Upgrading MAMPStack
 

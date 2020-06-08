@@ -60,10 +60,10 @@ Before starting with MAMPStack, retrieve the VuFind code with git to a directory
         chmod u+w *.dylib
         for i in *.dylib; do install_name_tool -change /bitnami/mamp72stack-osx-x64/output/common/lib/$i $BITNAMI_ROOT/common/lib/$i $BITNAMI_ROOT/php/bin/php.bin; done
         install_name_tool -change @rpath/libzip.5.dylib $BITNAMI_ROOT/common/lib/libzip.5.dylib $BITNAMI_ROOT/php/bin/php.bin
-        for f in *.dylib; do for i in *.dylib; do install_name_tool -change /bitnami/mamp72stack-osx-x64/output/common/lib/$i $BITNAMI_ROOT/common/lib/$i $f; done; done
         for i in *.dylib; do install_name_tool -change /bitnami/mamp72stack-osx-x64/output/common/lib/$i $BITNAMI_ROOT/common/lib/$i $BITNAMI_ROOT/common/bin/envsubst; done
         for i in *.dylib; do install_name_tool -change /bitnami/mamp72stack-osx-x64/output/common/lib/$i $BITNAMI_ROOT/common/lib/$i $BITNAMI_ROOT/common/bin/ngettext; done
         for i in *.dylib; do install_name_tool -change /bitnami/mamp72stack-osx-x64/output/common/lib/$i $BITNAMI_ROOT/common/lib/$i $BITNAMI_ROOT/git/bin/.origin/git; done
+        for i in *.dylib; do install_name_tool -change /bitnami/mamp72stack-osx-x64/output/common/lib/$i $BITNAMI_ROOT/common/lib/$i $BITNAMI_ROOT/php/lib/php/extensions/mongodb.so; done
 
         for i in *.dylib; do install_name_tool -change $i $BITNAMI_ROOT/common/lib/$i $BITNAMI_ROOT/php/lib/php/extensions/intl.so; done
         for i in *.dylib; do install_name_tool -change $i $BITNAMI_ROOT/common/lib/$i $BITNAMI_ROOT/php/lib/php/extensions/mongodb.so; done
@@ -90,6 +90,10 @@ Before starting with MAMPStack, retrieve the VuFind code with git to a directory
         sudo make install
 
     Now rerun 'pecl install xdebug'. 
+
+## Composer Troubles?
+
+If you encounter trouble with running e.g. `composer update`, make sure to rerun the commands from step 11. E.g. a module updated using pecl may get bad paths.
 
 ## Upgrading MAMPStack
 

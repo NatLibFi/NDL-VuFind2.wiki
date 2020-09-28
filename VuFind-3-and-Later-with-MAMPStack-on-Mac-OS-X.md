@@ -56,6 +56,7 @@ Before starting with MAMPStack, retrieve the VuFind code with git to a directory
 10. Copy .sample files to their proper names etc. in local/config/finna and local/config/vufind for the basic setup of VuFind and modify at least local/config/vufind/config.ini accordingly (see https://www.kiwi.fi/pages/viewpage.action?pageId=30114779 for internal instructions page)
 11. Fix the MAMPStack installation with the following commands (see https://miscandrandom.wordpress.com/2017/02/04/installing-xdebug-or-other-extensions-in-mampstack-7-0-or-7-1/ for more information) in terminal:
 
+        /Applications/mampstack/use_mampstack
         cd $BITNAMI_ROOT/common/lib
         chmod u+w *.dylib
         for i in *.dylib; do install_name_tool -change /bitnami/mamp72stack-osx-x64/output/common/lib/$i $BITNAMI_ROOT/common/lib/$i $BITNAMI_ROOT/php/bin/php.bin; done
@@ -69,7 +70,6 @@ Before starting with MAMPStack, retrieve the VuFind code with git to a directory
         for i in *.dylib; do install_name_tool -change $i $BITNAMI_ROOT/common/lib/$i $BITNAMI_ROOT/php/lib/php/extensions/mongodb.so; done
         for f in libicu*.dylib; do for i in libicu*.dylib; do install_name_tool -change $i $BITNAMI_ROOT/common/lib/$i $f; done; done
 
-        /Applications/mampstack/use_mampstack
         pear config-set cache_dir /tmp/pear/cache
         pear config-set download_dir /tmp/pear/download
         pear config-set temp_dir /tmp/pear/temp

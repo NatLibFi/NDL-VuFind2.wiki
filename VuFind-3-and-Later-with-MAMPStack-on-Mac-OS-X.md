@@ -112,7 +112,7 @@ This typically manifests as composer complaining about a missing extension like 
 
         rm /Applications/mampstack/mysql/data/ib_logfile* 
 
-9. Execute use_mampstack in the new version and run the following command to upgrade the MySQL database (edit the path accordingly and enter your MySQL root password when prompted):
+9. This is only needed with older MySQL versions: Execute use_mampstack in the new version and run the following command to upgrade the MySQL database (edit the path accordingly and enter your MySQL root password when prompted):
 
         mysql_upgrade -S /Applications/mampstack/mysql/tmp/mysql.sock -u root -p
 

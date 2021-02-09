@@ -37,3 +37,11 @@ Adjust PHP path for a different version as necessary.
     
 6. Restart services in MAMP using the button on the top right corner.
 7. Proceed with installation of VuFind's MySQL database, adding user for it etc.
+
+## Troubleshooting
+
+If you need to add extensions using pecl and run into the following error message:
+
+    autom4te: need GNU m4 1.4 or later: /Applications/MAMP/Library/bin/m4
+
+Install m4 from Homebrew (`brew install m4`) and overwrite MAMP's m4 with it: `cp /usr/local/opt/m4/bin/m4 /Applications/MAMP/Library/bin/m4`

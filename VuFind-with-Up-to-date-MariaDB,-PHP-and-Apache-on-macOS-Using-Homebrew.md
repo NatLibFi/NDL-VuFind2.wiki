@@ -48,8 +48,8 @@ These instructions are quite generic, but there are a couple of notes for VuFind
     
     You can always switch between versions (remember to change the version Apache uses as well, see further below):
 
-        brew link php@7.4
-        brew link php@8
+        brew unlink php; brew link php@7.4
+        brew unlink php; brew link php@8
 
 7. Install additional PHP modules (e.g. xdebug, memcached, xhprof). Make sure to do this for all PHP versions you use:
 

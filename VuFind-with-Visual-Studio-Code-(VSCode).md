@@ -18,8 +18,6 @@ This is the user's settings.json example. This is customized for using Visual St
         "php-cs-fixer.executablePath": "/Applications/mampstack-7.0.12-0/php/bin/php-cs-fixer",
 
         // Required by the PHP language server if the default PHP installation is too old
-        "php.executablePath": "/Applications/mampstack-7.0.12-0/php/bin/php",
-
         "php.validate.executablePath": "/Applications/mampstack-7.0.12-0/php/bin/php",
 
         // Change the settings below according to your preferences
@@ -28,7 +26,7 @@ This is the user's settings.json example. This is customized for using Visual St
         "workbench.colorTheme": "Default Light+",
         "editor.minimap.enabled": true,
         // If you don't want the icons in explorer and editor titles:
-        "workbench.iconTheme": ""
+        "workbench.iconTheme": null
     }`
 
 ## Workspace Settings
@@ -40,8 +38,8 @@ This is the user's settings.json example. This is customized for using Visual St
         // Optional. The name or path of the coding standard to use. Defaults to the one set in phpcs global config.
         "phpcs.standard": "pear",
 
-        // List of fixers, @see: http://cs.sensiolabs.org/#usage
-        "php-cs-fixer.rules":    "no_blank_lines_before_namespaces,function_call_space,trailing_spaces,unused_use,lowercase_keywords,encoding,parenthesis,php_closing_tag,visibility,duplicate_semicolon,extra_empty_lines,no_blank_lines_after_class_opening,no_empty_lines_after_phpdocs,operators_spaces, spaces_before_semicolon,ternary_spaces,concat_with_spaces,short_array_syntax,phpdoc_no_access,remove_leading_slash_use,eof_ending",
+        "php-cs-fixer.executablePath": "vendor/bin/php-cs-fixer",
+        "php-cs-fixer.config": "tests/vufind.php-cs-fixer.php",
 
         // If you have PHP Intellisense installed, disable built-in basic suggestions:
         "php.suggest.basic": false

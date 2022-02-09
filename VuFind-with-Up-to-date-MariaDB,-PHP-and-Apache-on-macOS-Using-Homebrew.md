@@ -64,15 +64,13 @@ These instructions are quite generic, but there are a couple of notes for VuFind
         date.timezone = "Europe/Helsinki"
         error_log = /Users/[your id]/Library/Logs/php_errors.log
   
-        [opcache]    
-        opcache.enable=0
- 
         [XDebug]
         xdebug.mode=debug
         xdebug.start_with_request=yes
         xdebug.client_host=127.0.0.1
         xdebug.client_port=9003
         xdebug.show_exception_trace=0
+        xdebug.log=/dev/null
 
 9. Copy VuFind's local/httpd-vufind.conf.sample to /usr/local/etc/httpd/extra/httpd-vufind.conf and modify the paths in it accordingly.
 	

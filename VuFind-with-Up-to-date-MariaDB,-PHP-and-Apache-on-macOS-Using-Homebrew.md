@@ -2,19 +2,19 @@
 
 These instructions are quite generic, but there are a couple of notes for VuFind configuration. 
 
-1. Install XCode command line tools:
+01. Install XCode command line tools:
 
 	    xcode-select --install
 	
-2. Install Homebrew:
+02. Install Homebrew:
 
         /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install.sh)"
    
-3. Install dependencies:
+03. Install dependencies:
 
         brew install openssl
     
-4. Install and start MariaDB:
+04. Install and start MariaDB:
 
         brew install mariadb
         brew services start mariadb
@@ -29,7 +29,7 @@ These instructions are quite generic, but there are a couple of notes for VuFind
         flush privileges;
         exit
         
-5. Install Apache and setup directories:
+05. Install Apache and setup directories:
 
         brew install httpd
         sudo mkdir /usr/local/var/www    
@@ -38,7 +38,7 @@ These instructions are quite generic, but there are a couple of notes for VuFind
     
     Logs will be in usr/local/var/log/httpd, configuration in /usr/local/etc/httpd.
 
-6. Install php 7.4.x:
+06. Install php 7.4.x:
 
         brew install php@7.4
     
@@ -51,11 +51,11 @@ These instructions are quite generic, but there are a couple of notes for VuFind
         brew unlink php; brew link php@7.4
         brew unlink php; brew link php@8
 
-7. Install additional PHP modules (e.g. xdebug, memcached, xhprof). Make sure to do this for all PHP versions you use:
+07. Install additional PHP modules (e.g. xdebug, memcached, xhprof). Make sure to do this for all PHP versions you use:
 
         pecl install xdebug
 
-8. Add the following additional PHP configuration to /usr/local/etc/php/<version>/conf.d/local.ini:
+08. Add the following additional PHP configuration to /usr/local/etc/php/[version]/conf.d/local.ini:
 
         memory_limit = 2048M
         error_reporting = E_ALL
@@ -63,7 +63,7 @@ These instructions are quite generic, but there are a couple of notes for VuFind
         sendmail_path = "env -i /usr/sbin/sendmail -t -i"    
         date.timezone = "Europe/Helsinki"
         error_log = /Users/[your id]/Library/Logs/php_errors.log
-  
+
         [XDebug]
         xdebug.mode=debug
         xdebug.start_with_request=yes
@@ -72,7 +72,7 @@ These instructions are quite generic, but there are a couple of notes for VuFind
         xdebug.show_exception_trace=0
         xdebug.log=/dev/null
 
-9. Copy VuFind's local/httpd-vufind.conf.sample to /usr/local/etc/httpd/extra/httpd-vufind.conf and modify the paths in it accordingly.
+09. Copy VuFind's local/httpd-vufind.conf.sample to /usr/local/etc/httpd/extra/httpd-vufind.conf and modify the paths in it accordingly.
 	
 10. Modify Apache config file /usr/local/etc/httpd/httpd.conf and add the following at the end of the file:
 

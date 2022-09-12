@@ -95,7 +95,7 @@ These instructions are quite generic, but there are a couple of notes for VuFind
 12. Check log for any startup errors:
 
         tail /usr/local/var/log/httpd/error_log
-    
+
 ## Notes    
     
 Remember to restart Apache if you change PHP configuration:
@@ -103,3 +103,26 @@ Remember to restart Apache if you change PHP configuration:
     brew services restart httpd
     
 Services started with `brew services` are automatically restarted when the system starts.
+
+## Optional Features
+
+### Memcached Support
+
+1. Install prerequisites:
+
+        brew install autoconf pkg-config libmemcached memcached zlib
+
+2. Install memcached with pecl:
+
+    For Apple Silicon:
+
+        Run the following command, and enter `/opt/homebrew/opt/zlib` when it asks for zlib location:
+
+        PKG_CONFIG_PATH="/opt/homebrew/opt/zlib/lib/pkgconfig" pecl install memcached
+
+    For Intel silicon:
+
+        Run the following command, and enter `/usr/local/opt/zlib` when it asks for zlib location:
+
+        PKG_CONFIG_PATH="/usr/local/opt/zlib/lib/pkgconfig" pecl install memcached
+   

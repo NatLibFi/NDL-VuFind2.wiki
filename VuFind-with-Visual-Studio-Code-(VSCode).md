@@ -59,13 +59,15 @@ Note that debugging with VSCode works slightly differently than with e.g. Eclips
 Sample settings for MAMPStack:
 
     [XDebug]
-    zend_extension=/Applications/mampstack-7.0.12-0/php/lib/php/extensions/xdebug.so
-    xdebug.remote_enable=true
-    xdebug.remote_host=localhost
-    xdebug.remote_port=9000
-    xdebug.remote_handler=dbgp
+    ; The following line should already be somewhere added by pecl when xdebug is installed:
+    ;zend_extension=/[something]/php/lib/php/extensions/xdebug.so 
+    xdebug.mode=debug
+    ;xdebug.mode=profile
+    xdebug.start_with_request=yes
+    xdebug.client_host=127.0.0.1
+    xdebug.client_port=9003
     xdebug.show_exception_trace=0
-    xdebug.remote_autostart=1
+    xdebug.log=/dev/null
 
 ## Hints
 

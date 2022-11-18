@@ -55,6 +55,10 @@ These instructions are quite generic, but there are a couple of notes for VuFind
 
         pecl install xdebug
 
+    If you encounter "fatal error: 'pcre2.h' file not found", try the following (verify the homebrew installation directory):
+
+        CPPFLAGS="-I/opt/homebrew/include" pecl install xhprof
+
 08. Add the following additional PHP configuration to /usr/local/etc/php/[version]/conf.d/local.ini:
 
         memory_limit = 2048M

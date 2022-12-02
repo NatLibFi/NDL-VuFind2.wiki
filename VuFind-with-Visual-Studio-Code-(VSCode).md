@@ -12,7 +12,7 @@ This is the user's settings.json example. This is customized for using Visual St
         "telemetry.telemetryLevel": "crash",
 
         // Controls if opened editors from Quick Open show as preview. Preview editors are reused until they are kept (e.g. via double click or editing).
-        "workbench.editor.enablePreviewFromQuickOpen": false,
+        "workbench.editor.enablePreview": false,
 
         // Points to the php-cs-fixer exectuable.
         "php-cs-fixer.executablePath": "/Applications/mampstack-7.0.12-0/php/bin/php-cs-fixer",

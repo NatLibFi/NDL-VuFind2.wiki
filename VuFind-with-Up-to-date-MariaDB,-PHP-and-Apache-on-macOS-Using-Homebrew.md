@@ -1,6 +1,8 @@
 # Installation
 
-These instructions are quite generic, but there are a couple of notes for VuFind configuration. 
+These instructions are quite generic, but there are a couple of notes for VuFind configuration.
+
+Note: Most of the paths below expect that Homebrew is installed in /opt/homebrew, but it could be /usr/local for Intel Macs, or something else for custom installs. Adjust as necessary.
 
 01. Install XCode command line tools:
 
@@ -29,14 +31,11 @@ These instructions are quite generic, but there are a couple of notes for VuFind
         flush privileges;
         exit
         
-05. Install Apache and setup directories:
+05. Install Apache:
 
         brew install httpd
-        sudo mkdir /usr/local/var/www    
-        sudo mkdir -p /usr/local/var/run/httpd    
-        sudo chmod 777 /usr/local/var/run/httpd
     
-    Logs will be in usr/local/var/log/httpd, configuration in /usr/local/etc/httpd.
+    Logs will be in /opt/homebrew/var/log/httpd, configuration in /opt/homebrew/etc/httpd.
 
 06. Install php 7.4.x:
 
@@ -59,7 +58,7 @@ These instructions are quite generic, but there are a couple of notes for VuFind
 
         CPPFLAGS="-I/opt/homebrew/include" pecl install xhprof
 
-08. Add the following additional PHP configuration to /usr/local/etc/php/[version]/conf.d/local.ini:
+08. Add the following additional PHP configuration to /opt/homebrew/etc/php/[version]/conf.d/local.ini:
 
         memory_limit = 2048M
         error_reporting = E_ALL
@@ -76,13 +75,18 @@ These instructions are quite generic, but there are a couple of notes for VuFind
         xdebug.show_exception_trace=0
         xdebug.log=/dev/null
 
-09. Copy VuFind's local/httpd-vufind.conf.sample to /usr/local/etc/httpd/extra/httpd-vufind.conf and modify the paths in it accordingly.
+09. Copy VuFind's local/httpd-vufind.conf.sample to /opt/homebrew/etc/httpd/extra/httpd-vufind.conf and modify the paths in it accordingly.
 	
-10. Modify Apache config file /usr/local/etc/httpd/httpd.conf and add the following at the end of the file:
+10. Add /opt/homebrew/etc/httpd/extra/disable-keepalive.conf with the following contents:
+
+        # Disabling KeepAlive prevents random 5 second delay with static files
+        KeepAlive Off
+
+11. Modify Apache config file /opt/homebrew/etc/httpd/httpd.conf and add the following at the end of the file:
 
         LoadModule rewrite_module lib/httpd/modules/mod_rewrite.so
-        #LoadModule php7_module /usr/local/opt/php@7.4/lib/httpd/modules/libphp7.so
-        LoadModule php_module /usr/local/opt/php@8.0/lib/httpd/modules/libphp.so
+        #LoadModule php7_module /opt/homebrew/opt/php@7.4/lib/httpd/modules/libphp7.so
+        LoadModule php_module /opt/homebrew/opt/php@8.0/lib/httpd/modules/libphp.so
 
         AddType application/x-httpd-php .php .phtml     
 
@@ -90,15 +94,16 @@ These instructions are quite generic, but there are a couple of notes for VuFind
             DirectoryIndex index.php index.html
         </IfModule>
  
-        Include /usr/local/etc/httpd/extra/httpd-vufind.conf
+        Include /opt/homebrew/etc/httpd/extra/httpd-vufind.conf
+        Include /opt/homebrew/etc/httpd/extra/disable-keepalive.conf
     
-11. Start Apache:
+12. Start Apache:
 
         brew services start httpd
     
-12. Check log for any startup errors:
+13. Check log for any startup errors:
 
-        tail /usr/local/var/log/httpd/error_log
+        tail /opt/homebrew/var/log/httpd/error_log
 
 ## Notes    
     

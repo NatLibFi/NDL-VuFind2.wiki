@@ -113,6 +113,12 @@ Remember to restart Apache if you change PHP configuration:
     
 Services started with `brew services` are automatically restarted when the system starts.
 
+## Potential Issues
+
+If you encounter "fatal error: 'pcre2.h' file not found" with `pecl install`, try the following (verify the homebrew installation directory):
+
+    CPPFLAGS="-I/opt/homebrew/include" pecl install [...]
+
 ## Optional Features
 
 ### Memcached Support

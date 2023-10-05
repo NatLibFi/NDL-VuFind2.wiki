@@ -129,11 +129,15 @@ If you encounter "fatal error: 'pcre2.h' file not found" with `pecl install`, tr
 
 2. Install memcached with pecl:
 
-    For Apple Silicon run the following command:
+    For Apple Silicon:
 
-        PKG_CONFIG_PATH="`/opt/zlib/lib/pkgconfig" pecl install memcached --with-zlib-dir=/opt/homebrew/opt/zlib
+        Run the following command, and enter `/opt/homebrew/opt/zlib` when it asks for zlib location:
 
-    For Intel silicon run the following command:
+        PKG_CONFIG_PATH="/opt/homebrew/opt/zlib/lib/pkgconfig" pecl install memcached
 
-        PKG_CONFIG_PATH="/usr/local/opt/zlib/lib/pkgconfig" pecl install memcached --with-zlib-dir=/usr/local/opt/zlib
+    For Intel silicon:
+
+        Run the following command, and enter `/usr/local/opt/zlib` when it asks for zlib location:
+
+        PKG_CONFIG_PATH="/usr/local/opt/zlib/lib/pkgconfig" pecl install memcached
    

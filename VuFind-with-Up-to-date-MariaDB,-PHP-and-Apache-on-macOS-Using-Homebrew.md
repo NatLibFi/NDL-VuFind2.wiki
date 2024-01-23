@@ -86,7 +86,7 @@ Note: Most of the paths below expect that Homebrew is installed in /opt/homebrew
 
         LoadModule rewrite_module lib/httpd/modules/mod_rewrite.so
         #LoadModule php7_module /opt/homebrew/opt/php@7.4/lib/httpd/modules/libphp7.so
-        LoadModule php_module /opt/homebrew/opt/php@8.0/lib/httpd/modules/libphp.so
+        LoadModule php_module /opt/homebrew/opt/php@8.2/lib/httpd/modules/libphp.so
 
         AddType application/x-httpd-php .php .phtml     
 

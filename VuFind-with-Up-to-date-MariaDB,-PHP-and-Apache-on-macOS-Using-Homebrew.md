@@ -27,7 +27,7 @@ Note: Most of the paths below expect that Homebrew is installed in /opt/homebrew
         use vufind;
         source src/NDL-VuFind2/module/VuFind/sql/mysql.sql
         source src/NDL-VuFind2/module/Finna/sql/mysql.sql
-        grant all on vufind2.* to `vufind`@`localhost` identified by 'password';
+        grant all on vufind.* to `vufind`@`localhost` identified by 'password';
         flush privileges;
         exit
         

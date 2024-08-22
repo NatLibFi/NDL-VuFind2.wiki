@@ -123,21 +123,52 @@ If you encounter "fatal error: 'pcre2.h' file not found" with `pecl install`, tr
 
 ### Memcached Support
 
-1. Install prerequisites:
+01. Install prerequisites:
 
         brew install autoconf pkg-config libmemcached memcached zlib
 
-2. Install memcached with pecl:
+02. Configure memcached to allow larger packets
 
-    For Apple Silicon:
+    Edit /opt/homebrew/Cellar/memcached/<version>/homebrew.mxcl.memcached.plist or /usr/local/Cellar/memcached/<version>/homebrew.mxcl.memcached.plist and add the -I 16m parameter like this:
 
-        Run the following command, and enter `/opt/homebrew/opt/zlib` when it asks for zlib location:
+        <?xml version="1.0" encoding="UTF-8"?>
+        <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+        <plist version="1.0">
+        <dict>
+                <key>KeepAlive</key>
+                <true/>
+                <key>Label</key>
+                <string>homebrew.mxcl.memcached</string>
+                <key>LimitLoadToSessionType</key>
+                <array>
+                        <string>Aqua</string>
+                        <string>Background</string>
+                        <string>LoginWindow</string>
+                        <string>StandardIO</string>
+                        <string>System</string>
+                </array>
+                <key>ProgramArguments</key>
+                <array>
+                        <string>/opt/homebrew/opt/memcached/bin/memcached</string>
+                        <string>-l</string>
+                        <string>localhost</string>
+                        <string>-I</string>
+                        <string>16m</string>
+                </array>
+                <key>RunAtLoad</key>
+                <true/>
+                <key>WorkingDirectory</key>
+                <string>/opt/homebrew</string>
+        </dict>
+        </plist>
+
+03. Install memcached with pecl:
+
+    For Apple Silicon, run the following command, and enter `/opt/homebrew/opt/zlib` when it asks for zlib location:
 
         PKG_CONFIG_PATH="/opt/homebrew/opt/zlib/lib/pkgconfig" pecl install memcached
 
-    For Intel silicon:
-
-        Run the following command, and enter `/usr/local/opt/zlib` when it asks for zlib location:
+    For Intel silicon, run the following command, and enter `/usr/local/opt/zlib` when it asks for zlib location:
 
         PKG_CONFIG_PATH="/usr/local/opt/zlib/lib/pkgconfig" pecl install memcached
    

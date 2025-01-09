@@ -37,18 +37,18 @@ Note: Most of the paths below expect that Homebrew is installed in /opt/homebrew
     
     Logs will be in /opt/homebrew/var/log/httpd, configuration in /opt/homebrew/etc/httpd.
 
-06. Install php 7.4.x:
+06. Install php 8.3:
 
-        brew install php@7.4
+        brew install php@8.3
     
-    And/or PHP 8:
+    And/or the latest version (be aware that it might not be fully supported yet):
 
         brew install php
     
     You can always switch between versions (remember to change the version Apache uses as well, see further below):
 
-        brew unlink php; brew link php@7.4
-        brew unlink php; brew link php@8
+        brew unlink php; brew link php@8.3
+        brew unlink php; brew link php
 
 07. Install additional PHP modules (e.g. xdebug, memcached, xhprof). Make sure to do this for all PHP versions you use:
 

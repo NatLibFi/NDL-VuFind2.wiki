@@ -129,7 +129,7 @@ If you encounter "fatal error: 'pcre2.h' file not found" with `pecl install`, tr
 
 02. Configure memcached to allow larger packets
 
-    Edit /opt/homebrew/Cellar/memcached/<version>/homebrew.mxcl.memcached.plist or /usr/local/Cellar/memcached/<version>/homebrew.mxcl.memcached.plist and add the -I 16m parameter like this:
+    Edit /opt/homebrew/Cellar/memcached/&lt;version&gt;/homebrew.mxcl.memcached.plist or /usr/local/Cellar/memcached/&lt;version&gt;/homebrew.mxcl.memcached.plist and add the -I 16m parameter like this:
 
         <?xml version="1.0" encoding="UTF-8"?>
         <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
@@ -171,4 +171,5 @@ If you encounter "fatal error: 'pcre2.h' file not found" with `pecl install`, tr
     For Intel silicon, run the following command, and enter `/usr/local/opt/zlib` when it asks for zlib location:
 
         PKG_CONFIG_PATH="/usr/local/opt/zlib/lib/pkgconfig" pecl install memcached
-   
+
+    Everything else should work with the defaults. 
